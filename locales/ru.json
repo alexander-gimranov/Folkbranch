@@ -2207,5 +2207,9 @@
   "The demo cannot make a copy on the server or restore from a file.": "В демо нельзя сделать копию на сервере или восстановить архив из файла.",
   "The demo does not make keys: install your own copy to connect a program.": "В демо ключи не создаются: чтобы подключить программу, установите свою копию.",
   "Show entries and historical shapes on this device.": "Показывать записи и исторические фигуры на этом устройстве.",
-  "Uncertain route segment": "Участок маршрута под вопросом"
+  "Uncertain route segment": "Участок маршрута под вопросом",
+  "Align the chart": "Выровнять схему",
+  "Cards moved by hand go back to their places, so lines do not cross.": "Карточки, сдвинутые вручную, вернутся на свои места, и линии не будут пересекаться.",
+  "The chart is aligned": "Схема выровнена",
+  "The chart is already aligned": "Схема уже выровнена"
 }

@@ -60,6 +60,23 @@ export const GraphCanvas = forwardRef<CanvasHandle, { pathIds: string[] | null; 
     const { moving, startMove } = useCardMove(layout, scope.pins, view.zoom, scope.pin)
     const changed = useChangedCards(graph)
 
+    // A right press on a card may become a move. Some systems ask for the menu as the button goes down, others as it comes up:
+    // the menu waits for the release, and a press that moved the card opens no menu at all.
+    const right = useRef<{ held: boolean; moved: boolean; menu: (() => void) | null }>({ held: false, moved: false, menu: null })
+    const startRightMove = (e: React.PointerEvent) => {
+      if (e.button !== 2 || !app.canEdit || e.pointerType === 'touch') return
+      const id = ((e.target as HTMLElement).closest?.('.pcard') as HTMLElement | null)?.dataset.person
+      if (!id) return
+      right.current = { held: true, moved: false, menu: null }
+      startMove(e, id, (moved) => {
+        const r = right.current
+        const menu = r.menu
+        right.current = { held: false, moved, menu: null }
+        if (!moved) menu?.()
+        else setTimeout(() => { right.current.moved = false }, 300)
+      })
+    }
+
     // Said once for a few seconds: it covers people's names, and after that everyone knows.
     const [hintSeen, setHintSeen] = useState(false)
     useEffect(() => { if (!clipped) return; const timer = setTimeout(() => setHintSeen(true), 6000); return () => clearTimeout(timer) }, [clipped])
@@ -82,7 +99,8 @@ export const GraphCanvas = forwardRef<CanvasHandle, { pathIds: string[] | null; 
       center,
       hover: hoverSoon,
       drag: startFromPerson,
-      move: startMove,
+      // The caption moves a card with the main button; the right button moves it from anywhere on the card.
+      move(e, id) { if (!e.button) startMove(e, id) },
       unfold: scope.toggleCollapse,
       add(type, id) {
         if (type === 'parent' && (family.parents.get(id) ?? []).length >= 2) return app.notify(t('This person already has two parents'))
@@ -100,18 +118,22 @@ export const GraphCanvas = forwardRef<CanvasHandle, { pathIds: string[] | null; 
     }
 
     return (
-      <div ref={canvas} className="canvas" onPointerDownCapture={(e) => { if (e.button === 0 && (e.target === canvas.current || e.target === world.current || (e.target as HTMLElement).closest?.('.pcard,svg.links'))) closeOpenMenus() }} onContextMenu={(e) => {
+      <div ref={canvas} className="canvas" onPointerDownCapture={(e) => { if (e.button === 0 && (e.target === canvas.current || e.target === world.current || (e.target as HTMLElement).closest?.('.pcard,svg.links'))) closeOpenMenus() }} onPointerDown={startRightMove} onContextMenu={(e) => {
+        // The release of a right press that moved a card.
+        if (right.current.moved) { e.preventDefault(); return }
         const card = (e.target as HTMLElement).closest?.('.pcard') as HTMLElement | null
         const id = card?.dataset.person
         if (!id && e.target !== canvas.current && e.target !== world.current) return
-        if (id && byId.get(id)?.hidden) return
+        if (id && byId.get(id)?.hidden) { if (right.current.held) e.preventDefault(); return }
         e.preventDefault(); setTip(null)
         // Where a person added from this menu should stand: the chart's x, and the generation row nearest to the press.
         const point = view.toChart(e.clientX, e.clientY)
         const tops = [...new Set([...layout.cards.values()].map((c) => c.y))].sort((a, b) => a - b)
         const nearest = tops.length ? tops.reduce((best, y, i) => (Math.abs(y + 40 - point.y) < Math.abs(tops[best] + 40 - point.y) ? i : best), 0) : 0
         const rank = app.rootsBelow ? tops.length - 1 - nearest : nearest
-        setMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.min(e.clientY, window.innerHeight - (id ? 320 : 260)), id, at: id ? undefined : { x: point.x, rank } })
+        const open = () => setMenu({ x: Math.min(e.clientX, window.innerWidth - 250), y: Math.min(e.clientY, window.innerHeight - (id ? 320 : 260)), id, at: id ? undefined : { x: point.x, rank } })
+        if (id && right.current.held) right.current.menu = open
+        else open()
       }} onClick={(e) => { if (e.target === canvas.current || e.target === world.current) { app.focus(null); setSel(null) } }}>
         <div ref={world} className={cn('world', active && 'focused', draft && 'linking')}>
           <svg className="links" width="1" height="1">

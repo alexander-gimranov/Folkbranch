@@ -9,6 +9,10 @@ import { api } from '@/lib/client'
 
 const MAIN = 'main'
 
+/** A pin named "row:<id>" keeps an unlinked person in a generation's row; every other pin is a card moved by hand. */
+export const movedByHand = (pins: Record<string, number>) => Object.keys(pins).filter((k) => !k.startsWith('row:'))
+const rowPins = (pins: Record<string, number>) => Object.fromEntries(Object.entries(pins).filter(([k]) => k.startsWith('row:')))
+
 /** One query for the chart and the share settings. Live events invalidate it, so it can stay fresh for a while. */
 export function useViews() {
   return useQuery({ queryKey: ['views'], queryFn: () => api<ChartView[]>('views'), staleTime: 5 * 60_000 })
@@ -74,7 +78,9 @@ export function useChartScope(graph: Graph | undefined, family: Family | undefin
     refresh()
   }, [activeId]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** Every card moved by hand goes back to where the chart puts it. A person put in a generation's row keeps that row. */
   const clearPins = async () => {
+    qc.setQueryData<ChartView[]>(['views'], (list = []) => list.map((v) => (v.id === activeId ? { ...v, pins: rowPins(v.pins) } : v)))
     await api(`views/${activeId}/pins`, { method: 'DELETE' })
     await refresh()
   }

@@ -2198,5 +2198,9 @@
   "{count} generations_one": "⟦{count} géñérátíöñ······⟧",
   "{count} generations_other": "⟦{count} géñérátíöñs·······⟧",
   "Show entries and historical shapes on this device.": "[Šhøŵ ëñţŕîëš åñð ħîšţøŕîçåļ šħåþëš øñ ţħîš ðëvîçë.]",
-  "Uncertain route segment": "[Ûñçëŕţåîñ ŕøûţë šëĝmëñţ]"
+  "Uncertain route segment": "[Ûñçëŕţåîñ ŕøûţë šëĝmëñţ]",
+  "Align the chart": "⟦Âlígñ thé çhárt·····⟧",
+  "Cards moved by hand go back to their places, so lines do not cross.": "⟦Cárds mövéd bý háñd gö báçk tö théír pláçés, sö líñés dö ñöt çröss.·······················⟧",
+  "The chart is aligned": "⟦Thé çhárt ís álígñéd·······⟧",
+  "The chart is already aligned": "⟦Thé çhárt ís álréádý álígñéd··········⟧"
 }

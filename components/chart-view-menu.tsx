@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useApp } from '@/lib/client'
 import type { Scope } from '@/lib/graph/select'
 import { personName } from '@/lib/types'
-import type { ChartScope } from './chart-scope'
+import { movedByHand, type ChartScope } from './chart-scope'
 import { Mini } from './person-mini'
 
 const PersonPopover = dynamic(() => import('./person-pickers').then((m) => m.PersonPopover), { ssr: false })
@@ -77,7 +77,7 @@ export function ViewMenu({ scope }: { scope: ChartScope }) {
               <div className="flex gap-1.5"><Input id="view-name" placeholder={t('Mother\'s branch')} value={name} onChange={(e) => setName(e.target.value)} /><Button variant="outline" disabled={!name.trim()}>{t('Save')}</Button></div>
             </form>
           )}
-          {canEdit && Object.keys(scope.pins).length > 0 && <button className={`${row} mt-2`} onClick={() => scope.clearPins().catch(fail)}>{t('Put the cards back in place')}</button>}
+          {canEdit && movedByHand(scope.pins).length > 0 && <button className={`${row} mt-2`} onClick={() => scope.clearPins().catch(fail)}>{t('Put the cards back in place')}</button>}
         </PopoverContent>
       </Popover>
       {fan && <FanChart rootId={fan} onClose={() => setFan(null)} />}

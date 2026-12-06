@@ -3,13 +3,17 @@ import { useState } from 'react'
 import { useApp } from '@/lib/client'
 import type { Layout } from '@/lib/graph/layout'
 
-/** Moving a card sideways by its caption. A press becomes a move only after a few pixels, so a click still opens the card. */
+/**
+ * Moving a card sideways: by its caption with the main button, or by anywhere on it with the right button.
+ * A press becomes a move only after a few pixels, so a click still opens the card and a right click still opens its menu.
+ * `ended` hears whether the press became a move, once the button is let go.
+ */
 export function useCardMove(layout: Layout, pins: Record<string, number>, zoom: () => number, pin: (id: string, x: number | null) => Promise<void>) {
   const app = useApp()
   const { t } = app
   const [moving, setMoving] = useState<{ id: string; dx: number } | null>(null)
-  const startMove = (e: React.PointerEvent, id: string) => {
-    if (!app.canEdit || e.button || e.pointerType === 'touch') return
+  const startMove = (e: React.PointerEvent, id: string, ended?: (moved: boolean) => void) => {
+    if (!app.canEdit || (e.button !== 0 && e.button !== 2) || e.pointerType === 'touch') return
     const from = e.clientX, fromY = e.clientY
     let active = false
     const move = (ev: PointerEvent) => {
@@ -21,6 +25,7 @@ export function useCardMove(layout: Layout, pins: Record<string, number>, zoom: 
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
+      ended?.(active)
       if (!active) return
       setMoving(null)
       // The click that follows this release must not open the card.

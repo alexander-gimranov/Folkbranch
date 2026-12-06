@@ -2202,5 +2202,9 @@
   "The demo cannot make a copy on the server or restore from a file.": "La demostració no pot fer una còpia al servidor ni restaurar des d'un fitxer.",
   "The demo does not make keys: install your own copy to connect a program.": "La demostració no crea claus: instal·la la teva còpia per connectar un programa.",
   "Show entries and historical shapes on this device.": "Mostra les entrades i les figures històriques en aquest dispositiu.",
-  "Uncertain route segment": "Tram de ruta incert"
+  "Uncertain route segment": "Tram de ruta incert",
+  "Align the chart": "Alinea l'arbre",
+  "Cards moved by hand go back to their places, so lines do not cross.": "Les fitxes mogudes a mà tornen al seu lloc i les línies deixen de creuar-se.",
+  "The chart is aligned": "L'arbre està alineat",
+  "The chart is already aligned": "L'arbre ja està alineat"
 }

@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { ArrowUpDown, CalendarDays, ChevronRight, GitFork, Map as MapIcon, CircleHelp, ClipboardCheck, EyeOff, Clock, Minus, Plus, Printer, Search, Settings, Tags } from 'lucide-react'
+import { AlignHorizontalDistributeCenter, ArrowUpDown, CalendarDays, ChevronRight, GitFork, Map as MapIcon, CircleHelp, ClipboardCheck, EyeOff, Clock, Minus, Plus, Printer, Search, Settings, Tags } from 'lucide-react'
 import { useIsMutating } from '@tanstack/react-query'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useApp } from '@/lib/client'
@@ -8,7 +8,7 @@ import { useLiveConnected, type Present } from '@/lib/use-live'
 import { cn } from '@/lib/utils'
 import { AssistantIcon } from './assistant-icon'
 import { useUpdate } from './settings/update-notice'
-import type { ChartScope } from './chart-scope'
+import { movedByHand, type ChartScope } from './chart-scope'
 import { ViewMenu } from './chart-view-menu'
 import { MapLayers } from './map-layers'
 import { Legend } from './graph-parts'
@@ -82,11 +82,22 @@ export function MainBar({ folded, onHide, onShow, guest, familyName, present, mo
 
 /** Only about how the chart looks; it steps aside for a panel on the left. */
 export function ViewBar({ folded, onHide, onOverview, onPrint, scope, rootsBelow, onFlip, groups, onGroups, allGroups, crowded }: { folded: boolean; onHide: () => void; onOverview: () => void; onPrint: () => void; scope: ChartScope; rootsBelow: boolean; onFlip: () => void; groups: string[]; onGroups: (next: string[]) => void; allGroups: [string, number][]; crowded: boolean }) {
-  const { t } = useApp()
+  const { t, canEdit, notify } = useApp()
+  // Cards moved by hand pull lines across each other; letting them go gives the chart's own order back, and Undo puts them back.
+  const align = () => {
+    const before = scope.pins
+    const moved = movedByHand(before)
+    if (!moved.length) return notify(t('The chart is already aligned'))
+    const fail = (e: Error) => notify(`${t('Could not save')}: ${e.message}`)
+    scope.clearPins()
+      .then(() => notify(t('The chart is aligned'), [{ label: t('Undo'), run: () => { void (async () => { for (const id of moved) await scope.pin(id, before[id]) })().catch(fail) } }]))
+      .catch(fail)
+  }
   return (
       <div aria-label={t('Chart view')} role="toolbar" inert={folded} className={cn('float view-bar flex items-center gap-0.5 p-1', crowded && 'crowded', folded && 'folded')}>
         <button className="bar-btn" title={t(rootsBelow ? 'Elders at the bottom now. Show elders on top' : 'Elders on top now. Show elders at the bottom')} aria-label={t('Flip the chart')} onClick={onFlip}><ArrowUpDown size={15} /></button>
         <ViewMenu scope={scope} />
+        {canEdit && <button className="bar-btn" title={t('Align the chart')} data-hint={t('Cards moved by hand go back to their places, so lines do not cross.')} aria-label={t('Align the chart')} onClick={align}><AlignHorizontalDistributeCenter size={15} /></button>}
         {allGroups.length > 0 && (
           <Popover>
             <PopoverTrigger asChild><button className={groups.length ? 'bar-btn on' : 'bar-btn'} title={t('Groups')} data-hint={t('Highlight people with the chosen tags.')} aria-label={t('Groups')}><Tags size={15} />{groups.length > 0 && ` ${groups.length}`}</button></PopoverTrigger>

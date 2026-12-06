@@ -2197,5 +2197,9 @@
   "The demo cannot make a copy on the server or restore from a file.": "Die Demo kann weder eine Kopie auf dem Server anlegen noch aus einer Datei wiederherstellen.",
   "The demo does not make keys: install your own copy to connect a program.": "Die Demo erstellt keine Schlüssel: Installieren Sie Ihre eigene Kopie, um ein Programm zu verbinden.",
   "Show entries and historical shapes on this device.": "Einträge und historische Formen auf diesem Gerät anzeigen.",
-  "Uncertain route segment": "Unsicherer Streckenabschnitt"
+  "Uncertain route segment": "Unsicherer Streckenabschnitt",
+  "Align the chart": "Stammbaum ausrichten",
+  "Cards moved by hand go back to their places, so lines do not cross.": "Von Hand verschobene Karten kehren an ihren Platz zurück, damit sich keine Linien kreuzen.",
+  "The chart is aligned": "Der Stammbaum ist ausgerichtet",
+  "The chart is already aligned": "Der Stammbaum ist bereits ausgerichtet"
 }

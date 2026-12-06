@@ -70,8 +70,15 @@ export function setPin(actor: Actor, viewId: string, input: unknown) {
   announceChange()
 }
 
+/** Lets every card moved by hand go. A person put in a generation's row ("row:<id>") stays in that row. */
 export function clearPins(actor: Actor, viewId: string) {
   requireRole(actor, 'editor')
-  getDb().update(schema.views).set({ pins: '{}', updatedAt: Date.now() }).where(eq(schema.views.id, viewId)).run()
+  const db = getDb()
+  db.transaction(() => {
+    const row = db.select().from(schema.views).where(eq(schema.views.id, viewId)).get()
+    if (!row) return
+    const rows = Object.fromEntries(Object.entries(JSON.parse(row.pins) as Record<string, number>).filter(([k]) => k.startsWith('row:')))
+    db.update(schema.views).set({ pins: JSON.stringify(rows), updatedAt: Date.now() }).where(eq(schema.views.id, viewId)).run()
+  })
   announceChange()
 }

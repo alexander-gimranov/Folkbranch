@@ -58,4 +58,12 @@ describe('placing by hand', () => {
     views.clearPins(owner, views.MAIN_VIEW)
     expect(main()?.pins).toEqual({})
   })
+
+  it('aligning lets the moved cards go but keeps a person in the generation row they were put in', () => {
+    views.setPin(owner, views.MAIN_VIEW, { personId: dead, x: 100 })
+    views.setPin(owner, views.MAIN_VIEW, { personId: living, x: 200 })
+    views.setPin(owner, views.MAIN_VIEW, { personId: `row:${living}`, x: 2 })
+    views.clearPins(owner, views.MAIN_VIEW)
+    expect(main()?.pins).toEqual({ [`row:${living}`]: 2 })
+  })
 })

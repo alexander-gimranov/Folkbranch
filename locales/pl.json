@@ -2207,5 +2207,9 @@
   "The demo cannot make a copy on the server or restore from a file.": "Demo nie może zrobić kopii na serwerze ani przywrócić archiwum z pliku.",
   "The demo does not make keys: install your own copy to connect a program.": "Demo nie tworzy kluczy: zainstaluj własną kopię, aby połączyć program.",
   "Show entries and historical shapes on this device.": "Pokazuj wpisy i historyczne kształty na tym urządzeniu.",
-  "Uncertain route segment": "Niepewny odcinek trasy"
+  "Uncertain route segment": "Niepewny odcinek trasy",
+  "Align the chart": "Wyrównaj drzewo",
+  "Cards moved by hand go back to their places, so lines do not cross.": "Karty przesunięte ręcznie wrócą na swoje miejsca, a linie przestaną się krzyżować.",
+  "The chart is aligned": "Drzewo jest wyrównane",
+  "The chart is already aligned": "Drzewo jest już wyrównane"
 }

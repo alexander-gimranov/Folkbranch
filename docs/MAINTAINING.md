@@ -87,7 +87,7 @@ Replace `OWNER` and `REPO` with the repository's owner and name. `protection.jso
 
 `pnpm.auditConfig.ignoreGhsas` in `package.json` lists advisories that `pnpm audit` skips. Keep it empty when possible. An entry needs a reason here and a removal condition.
 
-- `GHSA-fc5q-39xc-vjpf` (picomatch ReDoS, 17 Nov 2026): no patched version exists. The package is reached only through `better-auth` → `vitest` → `vite`, test tooling that the running app never loads. Remove the entry when picomatch publishes a fix above 4.0.7 and the lockfile takes it.
+There are no exceptions at the moment.
 
 ## The face of the project: README pictures, About text and social preview
 

@@ -12,6 +12,7 @@ import { caseFiles, importCase } from './kinship-case'
 import * as media from './media'
 import * as pages from './pages'
 import * as places from './places'
+import { renameFactValue, renameInput } from './fact-values'
 import * as stories from './stories'
 import * as people from './people'
 import * as chronicle from './chronicle'
@@ -401,6 +402,13 @@ export const OPS: Record<string, Def> = {
     input: z.object({ keepId: z.string(), dropId: z.string() }),
     apply: (a, x) => places.mergePlaces(a, x.keepId, x.dropId),
     describe: (x) => ({ text: `${tell('Merge places')}: ${places.getPlace(x.dropId).name} → ${places.getPlace(x.keepId).name}` }),
+  }),
+  rename_fact_value: def({
+    risk: 'danger',
+    description: 'Rename a profession or nationality on every card; to an existing value merges them.',
+    input: renameInput,
+    apply: (a, x) => renameFactValue(a, x),
+    describe: (x) => ({ text: `${x.kind === 'Occupation' ? tell('Profession') : tell('Nationality')}: ${x.from} → ${x.to}` }),
   }),
   add_version: def({
     risk: 'write',

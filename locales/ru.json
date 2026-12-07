@@ -2211,5 +2211,22 @@
   "Align the chart": "Выровнять схему",
   "Cards moved by hand go back to their places, so lines do not cross.": "Карточки, сдвинутые вручную, вернутся на свои места, и линии не будут пересекаться.",
   "The chart is aligned": "Схема выровнена",
-  "The chart is already aligned": "Схема уже выровнена"
+  "The chart is already aligned": "Схема уже выровнена",
+  "Profession": "Профессия",
+  "e.g. teacher, blacksmith": "например, учитель, кузнец",
+  "e.g. Tatar": "например, татарин",
+  "Professions": "Профессии",
+  "Nationalities": "Национальности",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Профессии с карточек. Переименуйте значение, чтобы исправить его на всех карточках; переименуйте в другое значение из списка, чтобы объединить их.",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Национальности с карточек. Переименуйте значение, чтобы исправить его на всех карточках; переименуйте в другое значение из списка, чтобы объединить их.",
+  "To add a value, write it on a person's card under Details.": "Чтобы добавить значение, впишите его на карточке человека во вкладке «Подробности».",
+  "Find a value": "Найти значение",
+  "No professions yet.": "Профессий пока нет.",
+  "No nationalities yet.": "Национальностей пока нет.",
+  "New name": "Новое название",
+  "Rename": "Переименовать",
+  "Merge «{a}» into «{b}»?": "Объединить «{a}» с «{b}»?",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "На всех карточках с «{a}» будет «{b}». Это можно отменить в истории.",
+  "Rename a profession or nationality": "Переименовать профессию или национальность",
+  "Renaming a value": "Переименовывает значение"
 }

@@ -43,7 +43,9 @@
     "Counting across the archive": "Counting across the archive",
     "Looking for who lived together": "Looking for who lived together",
     "Show entries and historical shapes on this device.": "Show entries and historical shapes on this device.",
-    "Uncertain route segment": "Uncertain route segment"
+    "Uncertain route segment": "Uncertain route segment",
+    "Rename a profession or nationality": "Rename a profession or nationality",
+    "Renaming a value": "Renaming a value"
   },
   "ru": {
     "Turn on Chronicle to add an entry from the map.": "Включите хронику, чтобы добавить запись на карте.",
@@ -128,7 +130,9 @@
     "Counting across the archive": "Считает по всему архиву",
     "Looking for who lived together": "Ищет, кто жил рядом",
     "Show entries and historical shapes on this device.": "Показывать записи и исторические фигуры на этом устройстве.",
-    "Uncertain route segment": "Участок маршрута под вопросом"
+    "Uncertain route segment": "Участок маршрута под вопросом",
+    "Rename a profession or nationality": "Переименовать профессию или национальность",
+    "Renaming a value": "Переименовывает значение"
   },
   "es": {
     "Turn on Chronicle to add an entry from the map.": "Activa la crónica para añadir una entrada desde el mapa.",
@@ -247,7 +251,9 @@
     "Counting across the archive": "Contando en todo el archivo",
     "Looking for who lived together": "Buscando quién vivió junto",
     "Show entries and historical shapes on this device.": "Mostrar las entradas y las figuras históricas en este dispositivo.",
-    "Uncertain route segment": "Tramo de ruta incierto"
+    "Uncertain route segment": "Tramo de ruta incierto",
+    "Rename a profession or nationality": "Cambiar el nombre de una profesión o nacionalidad",
+    "Renaming a value": "Cambiando el nombre de un valor"
   },
   "ca": {
     "Turn on Chronicle to add an entry from the map.": "Activa la crònica per afegir una entrada des del mapa.",
@@ -366,34 +372,50 @@
     "Counting across the archive": "Comptant a tot l'arxiu",
     "Looking for who lived together": "Cercant qui va viure junt",
     "Show entries and historical shapes on this device.": "Mostra les entrades i les figures històriques en aquest dispositiu.",
-    "Uncertain route segment": "Tram de ruta incert"
+    "Uncertain route segment": "Tram de ruta incert",
+    "Rename a profession or nationality": "Canviar el nom d'un ofici o una nacionalitat",
+    "Renaming a value": "Canviant el nom d'un valor"
   },
   "pt-BR": {
     "Show entries and historical shapes on this device.": "Mostrar entradas e formas históricas neste dispositivo.",
-    "Uncertain route segment": "Trecho de rota incerto"
+    "Uncertain route segment": "Trecho de rota incerto",
+    "Rename a profession or nationality": "Renomear uma profissão ou nacionalidade",
+    "Renaming a value": "Renomeando um valor"
   },
   "fr": {
     "Show entries and historical shapes on this device.": "Afficher les entrées et les formes historiques sur cet appareil.",
-    "Uncertain route segment": "Tronçon incertain"
+    "Uncertain route segment": "Tronçon incertain",
+    "Rename a profession or nationality": "Renommer une profession ou une nationalité",
+    "Renaming a value": "Renommage d'une valeur"
   },
   "de": {
     "Show entries and historical shapes on this device.": "Einträge und historische Formen auf diesem Gerät anzeigen.",
-    "Uncertain route segment": "Unsicherer Streckenabschnitt"
+    "Uncertain route segment": "Unsicherer Streckenabschnitt",
+    "Rename a profession or nationality": "Beruf oder Nationalität umbenennen",
+    "Renaming a value": "Benennt einen Wert um"
   },
   "it": {
     "Show entries and historical shapes on this device.": "Mostra le voci e le forme storiche su questo dispositivo.",
-    "Uncertain route segment": "Tratto di percorso incerto"
+    "Uncertain route segment": "Tratto di percorso incerto",
+    "Rename a profession or nationality": "Rinominare una professione o una nazionalità",
+    "Renaming a value": "Rinomina un valore"
   },
   "uk": {
     "Show entries and historical shapes on this device.": "Показувати записи та історичні фігури на цьому пристрої.",
-    "Uncertain route segment": "Ділянка маршруту під питанням"
+    "Uncertain route segment": "Ділянка маршруту під питанням",
+    "Rename a profession or nationality": "Перейменувати професію або національність",
+    "Renaming a value": "Перейменовує значення"
   },
   "pl": {
     "Show entries and historical shapes on this device.": "Pokazuj wpisy i historyczne kształty na tym urządzeniu.",
-    "Uncertain route segment": "Niepewny odcinek trasy"
+    "Uncertain route segment": "Niepewny odcinek trasy",
+    "Rename a profession or nationality": "Zmienić nazwę zawodu lub narodowości",
+    "Renaming a value": "Zmienia nazwę wartości"
   },
   "xx": {
     "Show entries and historical shapes on this device.": "[Šhøŵ ëñţŕîëš åñð ħîšţøŕîçåļ šħåþëš øñ ţħîš ðëvîçë.]",
-    "Uncertain route segment": "[Ûñçëŕţåîñ ŕøûţë šëĝmëñţ]"
+    "Uncertain route segment": "[Ûñçëŕţåîñ ŕøûţë šëĝmëñţ]",
+    "Rename a profession or nationality": "[Ŕëñåmë å þŕøƒëššîøñ øŕ ñåţîøñåļîţý]",
+    "Renaming a value": "[Ŕëñåmîñĝ å våļûë]"
   }
 }

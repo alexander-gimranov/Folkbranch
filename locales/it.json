@@ -2206,5 +2206,22 @@
   "Align the chart": "Allinea l'albero",
   "Cards moved by hand go back to their places, so lines do not cross.": "Le schede spostate a mano tornano al loro posto e le linee non si incrociano più.",
   "The chart is aligned": "L'albero è allineato",
-  "The chart is already aligned": "L'albero è già allineato"
+  "The chart is already aligned": "L'albero è già allineato",
+  "Profession": "Professione",
+  "e.g. teacher, blacksmith": "es. insegnante, fabbro",
+  "e.g. Tatar": "es. sardo",
+  "Professions": "Professioni",
+  "Nationalities": "Nazionalità",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Le professioni dalle schede. Rinominane una per correggerla su tutte le schede; dalle il nome di un'altra dell'elenco per unirle.",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Le nazionalità dalle schede. Rinominane una per correggerla su tutte le schede; dalle il nome di un'altra dell'elenco per unirle.",
+  "To add a value, write it on a person's card under Details.": "Per aggiungere un valore, scrivilo nella scheda di una persona, in Dettagli.",
+  "Find a value": "Trova un valore",
+  "No professions yet.": "Ancora nessuna professione.",
+  "No nationalities yet.": "Ancora nessuna nazionalità.",
+  "New name": "Nuovo nome",
+  "Rename": "Rinomina",
+  "Merge «{a}» into «{b}»?": "Unire «{a}» a «{b}»?",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "Tutte le schede con «{a}» avranno «{b}». Si può annullare dalla cronologia.",
+  "Rename a profession or nationality": "Rinominare una professione o una nazionalità",
+  "Renaming a value": "Rinomina un valore"
 }

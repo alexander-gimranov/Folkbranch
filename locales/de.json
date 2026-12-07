@@ -2201,5 +2201,22 @@
   "Align the chart": "Stammbaum ausrichten",
   "Cards moved by hand go back to their places, so lines do not cross.": "Von Hand verschobene Karten kehren an ihren Platz zurück, damit sich keine Linien kreuzen.",
   "The chart is aligned": "Der Stammbaum ist ausgerichtet",
-  "The chart is already aligned": "Der Stammbaum ist bereits ausgerichtet"
+  "The chart is already aligned": "Der Stammbaum ist bereits ausgerichtet",
+  "Profession": "Beruf",
+  "e.g. teacher, blacksmith": "z. B. Lehrer, Schmied",
+  "e.g. Tatar": "z. B. Sorbe",
+  "Professions": "Berufe",
+  "Nationalities": "Nationalitäten",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Berufe aus den Karten. Benennen Sie einen um, um ihn auf allen Karten zu korrigieren; geben Sie ihm den Namen eines anderen aus der Liste, um beide zusammenzuführen.",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Nationalitäten aus den Karten. Benennen Sie eine um, um sie auf allen Karten zu korrigieren; geben Sie ihr den Namen einer anderen aus der Liste, um beide zusammenzuführen.",
+  "To add a value, write it on a person's card under Details.": "Um einen Wert hinzuzufügen, tragen Sie ihn auf der Karte einer Person unter Details ein.",
+  "Find a value": "Wert finden",
+  "No professions yet.": "Noch keine Berufe.",
+  "No nationalities yet.": "Noch keine Nationalitäten.",
+  "New name": "Neuer Name",
+  "Rename": "Umbenennen",
+  "Merge «{a}» into «{b}»?": "«{a}» mit «{b}» zusammenführen?",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "Alle Karten mit «{a}» bekommen «{b}». Das lässt sich im Verlauf rückgängig machen.",
+  "Rename a profession or nationality": "Beruf oder Nationalität umbenennen",
+  "Renaming a value": "Benennt einen Wert um"
 }

@@ -2206,5 +2206,22 @@
   "Align the chart": "Alinea l'arbre",
   "Cards moved by hand go back to their places, so lines do not cross.": "Les fitxes mogudes a mà tornen al seu lloc i les línies deixen de creuar-se.",
   "The chart is aligned": "L'arbre està alineat",
-  "The chart is already aligned": "L'arbre ja està alineat"
+  "The chart is already aligned": "L'arbre ja està alineat",
+  "Profession": "Ofici",
+  "e.g. teacher, blacksmith": "p. ex. mestre, ferrer",
+  "e.g. Tatar": "p. ex. català",
+  "Professions": "Oficis",
+  "Nationalities": "Nacionalitats",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Oficis de les fitxes. Canvia el nom d'un per corregir-lo a totes les fitxes; posa-li el nom d'un altre de la llista per fusionar-los.",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Nacionalitats de les fitxes. Canvia el nom d'una per corregir-la a totes les fitxes; posa-li el nom d'una altra de la llista per fusionar-les.",
+  "To add a value, write it on a person's card under Details.": "Per afegir un valor, escriu-lo a la fitxa d'una persona, a Detalls.",
+  "Find a value": "Cerca un valor",
+  "No professions yet.": "Encara no hi ha cap ofici.",
+  "No nationalities yet.": "Encara no hi ha cap nacionalitat.",
+  "New name": "Nom nou",
+  "Rename": "Canvia el nom",
+  "Merge «{a}» into «{b}»?": "Vols fusionar «{a}» amb «{b}»?",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "Totes les fitxes amb «{a}» passen a tenir «{b}». Es pot desfer des de l'historial.",
+  "Rename a profession or nationality": "Canviar el nom d'un ofici o una nacionalitat",
+  "Renaming a value": "Canviant el nom d'un valor"
 }

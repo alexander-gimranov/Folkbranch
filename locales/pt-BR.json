@@ -2206,5 +2206,22 @@
   "Align the chart": "Alinhar a árvore",
   "Cards moved by hand go back to their places, so lines do not cross.": "As fichas movidas à mão voltam ao lugar e as linhas deixam de se cruzar.",
   "The chart is aligned": "A árvore está alinhada",
-  "The chart is already aligned": "A árvore já está alinhada"
+  "The chart is already aligned": "A árvore já está alinhada",
+  "Profession": "Profissão",
+  "e.g. teacher, blacksmith": "ex.: professor, ferreiro",
+  "e.g. Tatar": "ex.: italiano",
+  "Professions": "Profissões",
+  "Nationalities": "Nacionalidades",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Profissões dos cartões. Renomeie uma para corrigi-la em todos os cartões; renomeie-a para outra da lista para mesclá-las.",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "Nacionalidades dos cartões. Renomeie uma para corrigi-la em todos os cartões; renomeie-a para outra da lista para mesclá-las.",
+  "To add a value, write it on a person's card under Details.": "Para adicionar um valor, escreva-o no cartão de uma pessoa, em Detalhes.",
+  "Find a value": "Encontrar um valor",
+  "No professions yet.": "Ainda não há profissões.",
+  "No nationalities yet.": "Ainda não há nacionalidades.",
+  "New name": "Novo nome",
+  "Rename": "Renomear",
+  "Merge «{a}» into «{b}»?": "Mesclar «{a}» com «{b}»?",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "Todos os cartões com «{a}» passam a ter «{b}». Dá para desfazer no histórico.",
+  "Rename a profession or nationality": "Renomear uma profissão ou nacionalidade",
+  "Renaming a value": "Renomeando um valor"
 }

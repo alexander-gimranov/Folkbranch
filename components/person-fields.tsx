@@ -63,7 +63,8 @@ export function AddMenu({ label, items, onPick }: { label: string; items: [strin
   )
 }
 
-export function Field({ value, onSave, placeholder, className, readOnly, id, suggestions, fit }: { fit?: boolean; value: string; onSave: (v: string) => void; placeholder?: string; className?: string; readOnly?: boolean; id?: string; suggestions?: string[] }) {
+/** With `catalog`, focusing the empty field lists the suggestions to pick from, and typing narrows them. */
+export function Field({ value, onSave, placeholder, className, readOnly, id, suggestions, fit, catalog }: { fit?: boolean; value: string; onSave: (v: string) => void; placeholder?: string; className?: string; readOnly?: boolean; id?: string; suggestions?: string[]; catalog?: boolean }) {
   const [v, setV] = useState(value)
   const [focused, setFocused] = useState(false)
   const { t, notify } = useApp()
@@ -72,7 +73,9 @@ export function Field({ value, onSave, placeholder, className, readOnly, id, sug
   useEffect(() => { if (typingOver.current === null) setV(value) }, [value])
   if (readOnly) return value ? <ReadText value={value} className={className} /> : fit ? null : <span />
   const typed = v.trim().toLowerCase()
-  const hints = focused && typed && suggestions ? suggestions.filter((s) => s.toLowerCase().includes(typed) && s.toLowerCase() !== typed).slice(0, 5) : []
+  // A catalog lists everything until the saved value is edited; then what was typed narrows the list.
+  const needle = catalog && v === value ? '' : typed
+  const hints = focused && (typed || catalog) && suggestions ? suggestions.filter((s) => s.toLowerCase().includes(needle) && s.toLowerCase() !== typed).slice(0, catalog ? 8 : 5) : []
   return (
     <span className={cn('relative min-w-0', fit ? 'inline-flex max-w-full' : 'block w-full')}>
       <GrowText

@@ -1,4 +1,5 @@
 // Every tool, run for real against the invented family: what it answers must match its declared type.
+import { eq } from 'drizzle-orm'
 import sharp from 'sharp'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { assistantActor } from '../lib/agent/agent'
@@ -55,6 +56,10 @@ async function cases(): Promise<[string, (made: Record<string, any>) => unknown,
     ['update_person', () => ({ id: f.varvara.id, patch: { deathPlace: 'Тула' } })],
     ['add_fact', () => ({ personId: f.nikolai.id, fact: { kind: 'Переезд', date: '1893', place: 'Тула', note: 'к реке' } })],
     ['add_fact_to_people', () => ({ personIds: [f.varvara.id, f.nikolai.id], fact: { kind: 'Служба', date: '1900' } })],
+    ['rename_fact_value', () => {
+      getDb().update(schema.persons).set({ facts: JSON.stringify([{ kind: 'Профессия', date: '', place: '', note: 'швея', source: '' }]) }).where(eq(schema.persons.id, f.varvara.id)).run()
+      return { kind: 'Occupation', from: 'швея', to: 'Швея' }
+    }],
     ['update_people', () => ({ changes: [{ id: f.varvara.id, patch: { deathPlace: 'Тула 2' } }, { id: f.nikolai.id, patch: { deathPlace: 'Тула 2' } }] })],
     ['add_relation', () => ({ type: 'spouse', to: f.pyotr.id, other: f.varvara.id })],
     ['update_relation', () => ({ type: 'parent', id: parentLink(), kind: 'birth', certainty: 'documented' })],

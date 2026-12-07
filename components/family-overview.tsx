@@ -5,6 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { useApp } from '@/lib/client'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArchivesTab, PlacesTab } from './places-tab'
+import { FactValuesTab } from './fact-values-tab'
 import { Button } from '@/components/ui/button'
 import { comingDays, familyCalendar, familyNumbers, type DayKind } from '@/lib/family-dates'
 import { personName } from '@/lib/types'
@@ -42,13 +43,17 @@ export function FamilyOverview({ onClose }: { onClose: () => void }) {
         </div>
         <ScopeNote onAll={() => { viewInfo?.reset() }} />
         <Tabs value={tab} onValueChange={setTab} className="flex min-h-0 flex-col gap-3">
-        <TabsList className="self-start bg-muted">
+        <TabsList className="self-start max-w-full flex-wrap h-auto bg-muted">
           <TabsTrigger value="dates">{t('Dates')}</TabsTrigger>
           <TabsTrigger value="places">{t('Places')}</TabsTrigger>
           <TabsTrigger value="archives">{t('Archives')}</TabsTrigger>
+          <TabsTrigger value="professions">{t('Professions')}</TabsTrigger>
+          <TabsTrigger value="nationalities">{t('Nationalities')}</TabsTrigger>
         </TabsList>
         <TabsContent value="places"><PlacesTab onOpen={open} /></TabsContent>
         <TabsContent value="archives"><ArchivesTab /></TabsContent>
+        <TabsContent value="professions"><FactValuesTab kind="Occupation" onOpen={open} /></TabsContent>
+        <TabsContent value="nationalities"><FactValuesTab kind="Nationality" onOpen={open} /></TabsContent>
         <TabsContent value="dates" className="flex flex-col gap-4">
         <section className="flex flex-col gap-1">
           <div className="flex flex-wrap items-center justify-between gap-2">

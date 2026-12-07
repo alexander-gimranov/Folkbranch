@@ -119,6 +119,7 @@ export const OUTPUTS: Record<string, z.ZodType> = {
   rollback_to: write(z.object({ count: z.number() })),
   undo_person: write(z.object({ undone: z.boolean(), left: z.number() })),
   merge_places: write(z.object({ id })),
+  rename_fact_value: write(z.object({ changed: z.number().int() })),
   list_story_requests: z.array(z.object({ id, personId: id, about: text, tellerName: text, question: text, received: z.number(), expiresAt: z.number().nullable(), createdAt: z.number(), waiting: z.number(), state: text })),
   create_story_request: z.object({ created: z.literal(true), link: text, url: text }),
   revoke_story_request: ok,

@@ -18,6 +18,7 @@ export const familyRoutes: Route[] = [
   human('PUT', 'places/:id', 'Change a place', async ({ actor, params, body }) => places.savePlace(actor, params.id, await body())),
   human('DELETE', 'places/:id', 'Delete a place; what was inside it moves up', ({ actor, params }) => places.deletePlace(actor, params.id)),
   human('POST', 'places/:id/merge', 'Merge another record of the same place into this one', async ({ actor, params, body }) => places.mergePlaces(actor, params.id, String(((await body()) as { from?: unknown })?.from ?? ''))),
+  op('POST', 'fact-values/rename', 'rename_fact_value'),
   get('place-guesses', 'Places without a map point, each with up to three candidates from the GeoNames extract shipped with the app (matched on this server; editors only)', ({ actor }) => placePointGuesses(actor)),
   human('POST', 'place-guesses', 'Set a place\'s point from a GeoNames candidate: { placeId or text, geonameId }', async ({ actor, body }) => applyPointGuess(actor, await body())),
   open('repositories', 'Archives and other places sources are kept', ({ actor }) => places.listRepositories(actor)),

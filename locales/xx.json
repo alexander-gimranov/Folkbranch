@@ -2202,5 +2202,22 @@
   "Align the chart": "⟦Âlígñ thé çhárt·····⟧",
   "Cards moved by hand go back to their places, so lines do not cross.": "⟦Cárds mövéd bý háñd gö báçk tö théír pláçés, sö líñés dö ñöt çröss.·······················⟧",
   "The chart is aligned": "⟦Thé çhárt ís álígñéd·······⟧",
-  "The chart is already aligned": "⟦Thé çhárt ís álréádý álígñéd··········⟧"
+  "The chart is already aligned": "⟦Thé çhárt ís álréádý álígñéd··········⟧",
+  "Profession": "[Þŕøƒëššîøñ]",
+  "e.g. teacher, blacksmith": "[ë.ĝ. ţëåçħëŕ, bļåçķšmîţħ]",
+  "e.g. Tatar": "[ë.ĝ. Ţåţåŕ]",
+  "Professions": "[Þŕøƒëššîøñš]",
+  "Nationalities": "[Ñåţîøñåļîţîëš]",
+  "Professions from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "[Þŕøƒëššîøñš ƒŕøm ţħë çåŕðš. Ŕëñåmë øñë ţø ƒîx îţ øñ ëvëŕý çåŕð; ŕëñåmë îţ ţø åñøţħëŕ øñë îñ ţħë ļîšţ ţø mëŕĝë ţħëm.]",
+  "Nationalities from the cards. Rename one to fix it on every card; rename it to another one in the list to merge them.": "[Ñåţîøñåļîţîëš ƒŕøm ţħë çåŕðš. Ŕëñåmë øñë ţø ƒîx îţ øñ ëvëŕý çåŕð; ŕëñåmë îţ ţø åñøţħëŕ øñë îñ ţħë ļîšţ ţø mëŕĝë ţħëm.]",
+  "To add a value, write it on a person's card under Details.": "[Ţø åðð å våļûë, ŵŕîţë îţ øñ å þëŕšøñ'š çåŕð ûñðëŕ Ðëţåîļš.]",
+  "Find a value": "[Fîñð å våļûë]",
+  "No professions yet.": "[Ñø þŕøƒëššîøñš ýëţ.]",
+  "No nationalities yet.": "[Ñø ñåţîøñåļîţîëš ýëţ.]",
+  "New name": "[Ñëŵ ñåmë]",
+  "Rename": "[Ŕëñåmë]",
+  "Merge «{a}» into «{b}»?": "[Mëŕĝë «{a}» îñţø «{b}»?]",
+  "Every card with «{a}» gets «{b}». It can be undone from the history.": "[Ëvëŕý çåŕð ŵîţħ «{a}» ĝëţš «{b}». Îţ çåñ bë ûñðøñë ƒŕøm ţħë ħîšţøŕý.]",
+  "Rename a profession or nationality": "[Ŕëñåmë å þŕøƒëššîøñ øŕ ñåţîøñåļîţý]",
+  "Renaming a value": "[Ŕëñåmîñĝ å våļûë]"
 }

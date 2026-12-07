@@ -12,7 +12,7 @@ import { SwitchRow } from '@/components/ui/switch'
 import { ageWords } from '@/lib/names'
 import { cn } from '@/lib/utils'
 import { personName, shownTags, yearOf, type Fact, type FactPerson, type ClaimField, type Person, type Reliability, type Source } from '@/lib/types'
-import { fieldsFor, firstRole, ROLES } from '@/lib/fact-kinds'
+import { fieldsFor, firstRole, ROLES, setShortFact, SHORT_KINDS, shortFact, shortValues } from '@/lib/fact-kinds'
 import { PersonPopover } from './person-pickers'
 import { ContactsBlock, DateHint, PlaceHint } from './person-extras'
 import { usePlaces, useRepositories } from './places-tab'
@@ -141,6 +141,8 @@ function RowRemove({ onRemove }: { onRemove: () => void }) {
   const { t } = useApp()
   return <button aria-label={t('Delete')} title={t('Delete')} className="absolute right-0.5 top-0.5 grid place-items-center size-6 opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100 text-ink-faint hover:text-destructive" onClick={onRemove}><X size={13} /></button>
 }
+
+const newId = () => Math.random().toString(36).slice(2, 10)
 
 /** Common kinds of fact, one click each, so the same wording is reused and GEDCOM gets its tags. */
 const FACT_KINDS = ['Occupation', 'Residence', 'Education', 'Christening', 'Military service', 'Service_daemon', 'Award', 'Wound', 'Captivity', 'Move', 'Estate', 'Title', 'Membership', 'Languages', 'Physical description', 'Religion', 'Nationality', 'Burial', 'Cause of death']
@@ -357,6 +359,7 @@ export function Details({ person, patch: send }: { person: Person; patch: (p: Pa
   const places = useMemo(() => [...new Set(graph.persons.flatMap((p) => [p.birthPlace, p.deathPlace, ...p.facts.map((f) => f.place)]).concat(graph.unions.map((u) => u.place)).filter(Boolean))].sort().slice(0, 300), [graph])
   // The kinds of fact are data: they stay in the archive's language, whatever the interface reads in.
   const kinds = FACT_KINDS.map((k) => at(k))
+  const catalogs = useMemo(() => Object.fromEntries(SHORT_KINDS.map((k) => [k, shortValues(graph.persons, k, archiveLang)])), [graph, archiveLang])
   const alive = person.living
   const now = new Date().getFullYear()
   const age = person.birthYear ? (alive ? now : person.deathYear) : null
@@ -422,6 +425,18 @@ export function Details({ person, patch: send }: { person: Person; patch: (p: Pa
 
         <div className="text-ink-soft @max-[440px]:col-span-2 @max-[440px]:-mb-1">{t('Sex')}</div>
         <div className="col-span-2 @max-[440px]:col-span-2"><Segmented id="f-sex" label={t('Sex')} disabled={ro} value={person.sex} onChange={(sex) => patch({ sex })} options={[['M', t('Male')], ['F', t('Female')], ['U', t('Unknown')]]} /></div>
+
+        {SHORT_KINDS.map((key) => {
+          // The Details tab says "Profession" where the fact list keeps the GEDCOM word "Occupation".
+          const [label, hint] = key === 'Occupation' ? [t('Profession'), t('e.g. teacher, blacksmith')] : [t('Nationality'), t('e.g. Tatar')]
+          const value = shortFact(person.facts, key)?.note ?? ''
+          return (value || !ro) && (
+            <Fragment key={key}>
+              <div className="text-ink-soft @max-[440px]:col-span-2 @max-[440px]:-mb-1">{label}</div>
+              <div className="col-span-2 @max-[440px]:col-span-2"><Field id={`f-${key.toLowerCase()}`} readOnly={ro} value={value} placeholder={hint} catalog suggestions={catalogs[key]} onSave={(v) => edit('facts', (list) => setShortFact(list, key, v, at(key), newId))} /></div>
+            </Fragment>
+          )
+        })}
       </div>
 
       {(canEdit || person.claims.some((c) => NAME_LABELS[c.field])) && (
